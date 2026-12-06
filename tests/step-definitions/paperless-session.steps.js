@@ -124,3 +124,39 @@ Then(/^the document archive should not let (?:me|us) open its "([a-z\/_-]+)" pag
     throw h.failure(page, `The document archive let me open its "${where}" page`, { hint: 'The signed-in user may open it: check the user\'s permissions, or the user the scenario signed in as.' });
   }
 });
+
+/**
+ * The archive's session cookie and CSRF cookie are safe for the page's scheme: both SameSite=Lax or Strict, both Secure
+ * exactly when the archive is served over https (a Secure cookie never comes back over plain http), and the session
+ * cookie HttpOnly. The CSRF cookie is not HttpOnly on purpose: the archive's own page reads it to send its token back.
+ * Checked after a sign-in (the session cookie comes with a session).
+ *
+ * Example #1: Then the document archive's cookies should be safe for its scheme
+ * Example #2: And the document archive's cookies should be safe for its scheme
+ * Example #3: Then the document archive's cookies should be safe for its scheme
+ * Example #4: And the document archive's cookies should be safe for its scheme
+ * Example #5: * the document archive's cookies should be safe for its scheme
+ *
+ * Fails with: The document archive has set no session cookie.
+ * Hint: Sign in first: the session cookie comes with a session.
+ */
+Then(/^the document archive's cookies should be safe for its scheme$/, async function () {
+  const page = this.page;
+  const https = new URL(h.base(this)).protocol === 'https:';
+  const cookies = await page.context().cookies(h.base(this));
+  const session = cookies.find((c) => /sessionid$/.test(c.name));
+  const csrf = cookies.find((c) => /csrftoken$/.test(c.name));
+  if (!session) throw h.failure(page, 'The document archive has set no session cookie.', { hint: 'Sign in first: the session cookie comes with a session.' });
+  const wrong = [];
+  for (const c of [session, csrf].filter(Boolean)) {
+    if (c.sameSite !== 'Lax' && c.sameSite !== 'Strict') wrong.push(`${c.name} is SameSite=${c.sameSite}`);
+    if (https && !c.secure) wrong.push(`${c.name} is not Secure on https`);
+    if (!https && c.secure) wrong.push(`${c.name} is Secure on plain http (it never comes back)`);
+  }
+  if (!session.httpOnly) wrong.push(`${session.name} is not HttpOnly`);
+  if (wrong.length) {
+    throw h.failure(page, `The document archive's cookies are not safe for ${https ? 'https' : 'http'}: ${wrong.join('; ')}.`, {
+      hint: 'Behind a TLS proxy the archive flags its cookies Secure only when told to: Django\'s SESSION_COOKIE_SECURE and CSRF_COOKIE_SECURE (the Webship Workspace\'s plugin sets them for an https address).',
+    });
+  }
+});

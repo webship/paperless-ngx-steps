@@ -5,7 +5,8 @@ Feature: Signing in to the document archive, and what a user may open
 
   Scenario: The admin signs in and out
     Given I am signed in to the document archive as its admin
-    Then the document archive's menu should offer "Documents"
+    Then the document archive's cookies should be safe for its scheme
+    And the document archive's menu should offer "Documents"
     And the document archive's menu should offer "Settings"
     When I sign out of the document archive
     Then I should be signed out of the document archive

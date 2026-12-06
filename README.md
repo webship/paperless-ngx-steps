@@ -11,7 +11,8 @@ keep every password, the session cookie and the CSRF tokens out of their words, 
 reports:
 
 - **signing in and out:** as the admin or as another user (their passwords read from files only you can read); what
-  the side menu offers a user, and the pages the archive refuses them;
+  the side menu offers a user, and the pages the archive refuses them; its session and CSRF cookies safe for the
+  scheme (Secure on https);
 - **the dashboard:** its count of documents in the inbox, and the inbox it leads to;
 - **the document list:** filtered by a tag, a correspondent or a document type, searched in titles and content or in
   titles only, sorted by a field either way, shown as a table, small cards or large cards, its count, and a document
@@ -141,7 +142,7 @@ All in `worldParameters.documentArchive` of `cucumber.js`:
 
 ## Steps
 
-### `paperless-session.steps.js` (6)
+### `paperless-session.steps.js` (7)
 
 - `Given I am signed in to the document archive as its admin`
 - `Given I am signed in to the document archive as "<user>"`
@@ -149,6 +150,7 @@ All in `worldParameters.documentArchive` of `cucumber.js`:
 - `Then I should be signed out of the document archive`
 - `Then the document archive's menu should offer "<item>"` / `should not offer`
 - `Then the document archive should not let me open its "<page>" page` (documents, settings, tags, …)
+- `Then the document archive's cookies should be safe for its scheme` (SameSite on both, Secure on https, the session cookie HttpOnly)
 
 ### `paperless-documents.steps.js` (13)
 

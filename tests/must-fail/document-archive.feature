@@ -3,6 +3,11 @@ Feature: Assertions that must fail on the demo archive
   Each scenario asserts something that is not true of the demo archive: its last step must fail with the message its
   description announces, and a hint. tests/check-must-fail.js runs them; what a scenario makes is removed at its end.
 
+  Scenario: No session before signing in
+    Fails with: The document archive has set no session cookie.
+    Given I am on "/accounts/login/"
+    Then the document archive's cookies should be safe for its scheme
+
   Scenario: The admin's menu offers Documents
     Fails with: The document archive's menu offers "Documents"
     Given I am signed in to the document archive as its admin
