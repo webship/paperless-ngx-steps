@@ -46,12 +46,17 @@ function saveButton(view) {
 When(/^(?:I|we) open the document "([^"]+)"$/, async function (title) {
   const page = this.page;
   const doc = await h.oneDocument(this, title);
-  await page.goto(`${h.base(this)}/documents?title_search=${encodeURIComponent(title)}`, { waitUntil: 'domcontentloaded' });
-  await h.appReady(page);
   const open = page.locator(`pngx-document-list a[href="/documents/${doc.id}"], pngx-document-list a[href="/documents/${doc.id}/details"]`).first();
-  await open.waitFor({ state: 'visible', timeout: h.WAIT.element }).catch(() => {
-    throw h.failure(page, `The document list does not show "${title}" to open.`, { hint: 'Check that the signed-in user may view the document.' });
-  });
+  // The list searched for the title; a document added a moment ago may not be in the archive's search index yet, so
+  // then the list of the latest added, where it comes first.
+  let shown = false;
+  for (const query of [`title_search=${encodeURIComponent(title)}`, 'sort=added&reverse=1']) {
+    await page.goto(`${h.base(this)}/documents?${query}`, { waitUntil: 'domcontentloaded' });
+    await h.appReady(page);
+    shown = await open.waitFor({ state: 'visible', timeout: query.startsWith('title') ? 6000 : h.WAIT.element }).then(() => true, () => false);
+    if (shown) break;
+  }
+  if (!shown) throw h.failure(page, `The document list does not show "${title}" to open.`, { hint: 'Check that the signed-in user may view the document.' });
   await open.click();
   await page.waitForURL((u) => new RegExp(`^/documents/${doc.id}(/|$)`).test(u.pathname), { timeout: h.WAIT.element });
   const view = await detail(this);
