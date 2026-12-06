@@ -1,0 +1,73 @@
+{
+  "name": "@webship-js/paperless-ngx-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions for Paperless-ngx, a plugin for webship-js (Playwright and Cucumber): steps for a document archive — signing in as the admin or another user, what the menu offers and the pages refused, the dashboard's inbox count, the document list filtered, searched, sorted and shown as a table or cards, tags added to and removed from documents, a document opened, its tabs, its title edited with the unsaved-changes warning, its notes and content, a document uploaded and consumed, a document deleted for good by its exact title, and dark mode — every document, note and tag change a scenario makes removed at its end, and every password, cookie and CSRF token kept out of messages, failures and reports.",
+  "main": "tests/step-definitions/paperless-support.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "tests/files/",
+    "demo/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js",
+    "demo:build": "bash .github/scripts/build-demo.sh",
+    "demo:remove": "bash .github/scripts/remove-demo.sh",
+    "test:secrets": "node tests/check-secrets.js"
+  },
+  "keywords": [
+    "webship-js",
+    "paperless-ngx",
+    "paperless",
+    "documents",
+    "document-management",
+    "ocr",
+    "archive",
+    "cucumber",
+    "cucumber-js",
+    "playwright",
+    "bdd",
+    "testing",
+    "e2e",
+    "gherkin"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/paperless-ngx-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/paperless-ngx-steps/issues"
+  },
+  "homepage": "https://github.com/webship/paperless-ngx-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.20"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.20"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}
