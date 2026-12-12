@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/paperless-ngx-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for Paperless-ngx, a plugin for webship-js (Playwright and Cucumber): steps for a document archive — signing in as the admin or another user, what the menu offers and the pages refused, the dashboard's inbox count, the document list filtered, searched, sorted and shown as a table or cards, tags added to and removed from documents, a document opened, its tabs, its title edited with the unsaved-changes warning, its notes and content, a document uploaded and consumed, a document deleted for good by its exact title, and dark mode — every document, note and tag change a scenario makes removed at its end, and every password, cookie and CSRF token kept out of messages, failures and reports.",
   "main": "tests/step-definitions/paperless-support.js",
   "files": [
@@ -45,6 +45,10 @@
     "gherkin"
   ],
   "author": "Webship.co",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
