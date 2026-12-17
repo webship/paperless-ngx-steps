@@ -1,5 +1,9 @@
 # paperless-ngx-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/paperless-ngx-steps) · [GitHub](https://github.com/webship/paperless-ngx-steps) · [Issues](https://github.com/webship/paperless-ngx-steps/issues) · [Releases](https://github.com/webship/paperless-ngx-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/paperless-ngx-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 <p align="center"><img src="https://raw.githubusercontent.com/webship/paperless-ngx-steps/2.0.x/assets/logo.svg" alt="Paperless-ngx logo: this pack supports Paperless-ngx" width="96"></p>
 
 Cucumber step definitions for Paperless-ngx, for [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser
@@ -47,7 +51,7 @@ passed.
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/paperless-ngx-steps
+npm install --save-dev webship-js @webship-js/paperless-ngx-steps
 ```
 
 List its step definitions in `cucumber.js`, after webship-js's own, and tell it the admin and where the passwords are:
@@ -67,6 +71,8 @@ worldParameters: {
   },
 },
 ```
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-paperless-ngx`](https://webship.co/docs/webship-workspace/1.0.x/plugins/paperless-ngx) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-paperless-ngx#install).
 
 ## Quick start
 
@@ -129,6 +135,17 @@ deleted for good, and dark mode. Run twice, it passes twice: what a scenario cha
 The scenarios tagged `@demo` read the demo's own documents, filing and reader; the others (the admin's session, an
 upload deleted for good, dark mode) hold on any archive, a new one too: `CUCUMBER_TAGS="not @wip and not @must-fail
 and not @demo"` runs those against an archive of your own (the Webship Workspace's plugin proves it so).
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Paperless-ngx (the build makes them with its own tools).
+
+| User | Role in Paperless-ngx | What they can do |
+| --- | --- | --- |
+| `admin` | superuser | Everything |
+| `reader` | user, view-only permissions | Views documents only |
+
+Roles as Paperless-ngx documents them: https://docs.paperless-ngx.com/usage/#permissions
 
 ## Settings
 
